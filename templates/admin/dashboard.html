@@ -1,0 +1,433 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - AgriFarma{% endblock %}
+
+{% block content %}
+<div class="admin-dashboard bg-light min-vh-100">
+    <div class="container-fluid py-4">
+        <!-- Header -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="d-flex flex-wrap gap-3 justify-content-between align-items-center bg-white p-4 rounded-4 shadow-sm reveal" style="backdrop-filter: blur(12px); background: rgba(255,255,255,0.9); border: 1px solid rgba(255,255,255,0.2);">
+                    <div>
+                        <h1 class="fw-bold text-dark mb-1">Admin Dashboard</h1>
+                        <p class="text-muted mb-0">Welcome back, Administrator</p>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <input type="search" class="form-control" placeholder="Search..." style="min-width: 220px;">
+                        <select class="form-select">
+                            <option>Last 7 days</option>
+                            <option>Last 30 days</option>
+                            <option>This year</option>
+                        </select>
+                        <span class="text-muted small ms-2">{{ 'now'|strftime('%b %d, %Y') }} • {{ 'now'|strftime('%I:%M %p') }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-lg-3 col-xl-2 mb-4">
+                <div class="sidebar-modern text-white p-4 rounded-4 shadow-lg position-sticky reveal" style="top: 20px; height: fit-content;">
+                    <div class="text-center mb-4">
+                        <div class="bg-white bg-opacity-20 mx-auto mb-3 rounded-circle d-flex align-items-center justify-content-center shadow-lg" style="width: 90px; height: 90px;">
+                            <i class="bi bi-shield-check fa-3x text-white"></i>
+                        </div>
+                        <h6 class="fw-bold mb-0 text-white">Administrator</h6>
+                        <small class="text-white-75">System Admin</small>
+                    </div>
+
+                    <nav class="nav flex-column">
+                        <a class="nav-link-modern active mb-3 rounded-3 text-white fw-semibold py-3 px-4 d-flex align-items-center" href="{{ url_for('admin.dashboard') }}">
+                            Dashboard
+                        </a>
+                        <a class="nav-link-modern mb-3 rounded-3 text-white-75 fw-semibold py-3 px-4 d-flex align-items-center" href="{{ url_for('admin.manage_users') }}">
+                            Manage Users
+                            <span class="badge bg-white text-success ms-auto fw-bold">{{ total_users|default(0) }}</span>
+                        </a>
+                        <a class="nav-link-modern mb-3 rounded-3 text-white-75 fw-semibold py-3 px-4 d-flex align-items-center" href="{{ url_for('ecommerce.product_list') }}">
+                            Manage Products
+                            <span class="badge bg-white text-success ms-auto fw-bold">{{ total_products|default(0) }}</span>
+                        </a>
+                        <a class="nav-link-modern mb-3 rounded-3 text-white-75 fw-semibold py-3 px-4 d-flex align-items-center" href="#">
+                            View Messages
+                            <span class="badge bg-white text-success ms-auto fw-bold">0</span>
+                        </a>
+                        <a class="nav-link-modern mb-3 rounded-3 text-white-75 fw-semibold py-3 px-4 d-flex align-items-center" href="{{ url_for('blog.blog_list') }}">
+                            Posts
+                            <span class="badge bg-white text-success ms-auto fw-bold">{{ total_posts|default(0) }}</span>
+                        </a>
+                        <a class="nav-link-modern mb-3 rounded-3 text-white-75 fw-semibold py-3 px-4 d-flex align-items-center" href="{{ url_for('consultant.consultant_list') }}">
+                            Consultants
+                            <span class="badge bg-white text-success ms-auto fw-bold">{{ total_consultants|default(0) }}</span>
+                        </a>
+                        <a class="nav-link-modern mb-3 rounded-3 text-white-75 fw-semibold py-3 px-4 d-flex align-items-center" href="#">
+                            Orders
+                            <span class="badge bg-white text-success ms-auto fw-bold">0</span>
+                        </a>
+                        <a class="nav-link-modern mb-3 rounded-3 text-white-75 fw-semibold py-3 px-4 d-flex align-items-center" href="#">
+                            Analytics
+                        </a>
+                        <a class="nav-link-modern mb-3 rounded-3 text-white-75 fw-semibold py-3 px-4 d-flex align-items-center" href="#">
+                            Settings
+                        </a>
+                    </nav>
+
+                    <hr class="my-4 border-white-50">
+
+                    <div class="text-center">
+                        <a href="{{ url_for('auth.logout') }}" class="btn btn-outline-light btn-sm rounded-3 px-4 py-2 fw-semibold shadow-sm">
+                            Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-lg-9 col-xl-10" style="overflow-y: auto;">
+                <!-- Stats Cards -->
+                <div class="row mb-4">
+                    <div class="col-md-6 col-lg-3 mb-3">
+                        <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100 reveal">
+                            <div class="card-body p-4">
+                                <div class="d-flex align-items-center">
+                                    <div>
+                                        <h3 class="fw-bold mb-1 count-up" data-target="{{ total_users|default(0) }}">0</h3>
+                                        <p class="text-muted small mb-0">Total Users</p>
+                                        <small class="text-success fw-semibold">
+                                            +12% this month
+                                        </small>
+                                    </div>
+                                </div>
+                                <div class="progress mt-3" style="height: 6px;">
+                                    <div class="progress-bar bg-success" role="progressbar" style="width: 68%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3 mb-3">
+                        <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100 reveal">
+                            <div class="card-body p-4">
+                                <div class="d-flex align-items-center">
+                                    <div>
+                                        <h3 class="fw-bold mb-1 count-up" data-target="{{ total_posts|default(0) }}">0</h3>
+                                        <p class="text-muted small mb-0">Total Posts</p>
+                                        <small class="text-success fw-semibold">
+                                            +8% this month
+                                        </small>
+                                    </div>
+                                </div>
+                                <div class="progress mt-3" style="height: 6px;">
+                                    <div class="progress-bar bg-success" role="progressbar" style="width: 54%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3 mb-3">
+                        <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100 reveal">
+                            <div class="card-body p-4">
+                                <div class="d-flex align-items-center">
+                                    <div>
+                                        <h3 class="fw-bold mb-1 count-up" data-target="{{ total_products|default(0) }}">0</h3>
+                                        <p class="text-muted small mb-0">Total Products</p>
+                                        <small class="text-success fw-semibold">
+                                            +15% this month
+                                        </small>
+                                    </div>
+                                </div>
+                                <div class="progress mt-3" style="height: 6px;">
+                                    <div class="progress-bar bg-success" role="progressbar" style="width: 72%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3 mb-3">
+                        <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100 reveal">
+                            <div class="card-body p-4">
+                                <div class="d-flex align-items-center">
+                                    <div>
+                                        <h3 class="fw-bold mb-1 count-up" data-target="{{ total_consultants|default(0) }}">0</h3>
+                                        <p class="text-muted small mb-0">Total Consultants</p>
+                                        <small class="text-success fw-semibold">
+                                            +5% this month
+                                        </small>
+                                    </div>
+                                </div>
+                                <div class="progress mt-3" style="height: 6px;">
+                                    <div class="progress-bar bg-success" role="progressbar" style="width: 41%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sales Chart and Low Inventory -->
+                <div class="row mb-4">
+                    <div class="col-lg-8 mb-4">
+                        <div class="card border-0 shadow-sm rounded-4 h-100 reveal">
+                            <div class="card-header bg-white border-0 py-3">
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <div class="d-flex align-items-center">
+                                        <i class="bi bi-graph-up text-success me-3" style="font-size: 1.25rem;"></i>
+                                        <div>
+                                            <h5 class="mb-0 fw-bold">Sales Analytics (Last 30 Days)</h5>
+                                            <small class="text-muted">Daily sales totals</small>
+                                        </div>
+                                    </div>
+                                    <a href="{{ url_for('admin.sales_report') }}" class="btn btn-sm btn-outline-success">Export CSV</a>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="salesChart" height="300"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 mb-4">
+                        <div class="card border-0 shadow-sm rounded-4 h-100 reveal">
+                            <div class="card-header bg-white border-0 py-3">
+                                <div class="d-flex align-items-center">
+                                    <i class="bi bi-exclamation-triangle text-warning me-3" style="font-size: 1.25rem;"></i>
+                                    <div>
+                                        <h5 class="mb-0 fw-bold">Low Inventory Alert</h5>
+                                        <small class="text-muted">Products with quantity ≤ 5</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-body p-0">
+                                {% if low_inventory %}
+                                <div class="list-group list-group-flush">
+                                    {% for product in low_inventory %}
+                                    <div class="list-group-item p-3 border-0">
+                                        <div class="d-flex align-items-center justify-content-between">
+                                            <div>
+                                                <p class="mb-0 fw-semibold">{{ product.title }}</p>
+                                                <small class="text-muted">Quantity: {{ product.quantity }}</small>
+                                            </div>
+                                            <span class="badge bg-warning text-dark">{{ product.quantity }}</span>
+                                        </div>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                                {% else %}
+                                <div class="text-center p-4">
+                                    <i class="bi bi-check-circle text-success fs-1 mb-2"></i>
+                                    <p class="text-muted mb-0">All products are well stocked!</p>
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity & Quick Actions -->
+                <div class="row">
+                    <div class="col-lg-6 mb-4">
+                        <div class="card border-0 shadow-sm rounded-4 h-100 reveal">
+                            <div class="card-header bg-white border-0 py-3">
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <div class="d-flex align-items-center">
+                                        <i class="bi bi-clock-history text-warning me-3" style="font-size: 1.25rem;"></i>
+                                        <div>
+                                            <h5 class="mb-0 fw-bold">Recent Activity</h5>
+                                            <small class="text-muted">Latest system activities</small>
+                                        </div>
+                                    </div>
+                                    <a href="#" class="btn btn-sm btn-outline-primary rounded-3">View All</a>
+                                </div>
+                            </div>
+                            <div class="card-body p-0">
+                                <div class="list-group list-group-flush">
+                                    <div class="list-group-item p-3 border-0">
+                                        <div class="d-flex align-items-center">
+                                            <div class="bg-success bg-opacity-10 rounded-3 p-2 me-3">
+                                                <i class="bi bi-person-plus text-success"></i>
+                                            </div>
+                                            <div class="flex-grow-1">
+                                                <p class="mb-0 fw-semibold">New User Registration</p>
+                                                <small class="text-muted">John Doe registered successfully</small>
+                                            </div>
+                                            <small class="text-muted">2 min ago</small>
+                                        </div>
+                                    </div>
+                                    <div class="list-group-item p-3 border-0">
+                                        <div class="d-flex align-items-center">
+                                            <div class="bg-primary bg-opacity-10 rounded-3 p-2 me-3">
+                                                <i class="bi bi-cart text-primary"></i>
+                                            </div>
+                                            <div class="flex-grow-1">
+                                                <p class="mb-0 fw-semibold">Product Added</p>
+                                                <small class="text-muted">New agricultural product added to catalog</small>
+                                            </div>
+                                            <small class="text-muted">15 min ago</small>
+                                        </div>
+                                    </div>
+                                    <div class="list-group-item p-3 border-0">
+                                        <div class="d-flex align-items-center">
+                                            <div class="bg-info bg-opacity-10 rounded-3 p-2 me-3">
+                                                <i class="bi bi-journal-text text-info"></i>
+                                            </div>
+                                            <div class="flex-grow-1">
+                                                <p class="mb-0 fw-semibold">Post Created</p>
+                                                <small class="text-muted">New blog post about sustainable farming</small>
+                                            </div>
+                                            <small class="text-muted">1 hour ago</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6 mb-4">
+                        <div class="card border-0 shadow-sm rounded-4 h-100 reveal">
+                            <div class="card-header bg-white border-0 py-3">
+                                <div class="d-flex align-items-center">
+                                    <i class="bi bi-lightning text-danger me-3" style="font-size: 1.25rem;"></i>
+                                    <div>
+                                        <h5 class="mb-0 fw-bold">Quick Actions</h5>
+                                        <small class="text-muted">Frequently used admin functions</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="row g-3">
+                                    <div class="col-6">
+                                        <a href="{{ url_for('admin.manage_users') }}" class="btn btn-outline-primary w-100 rounded-3 p-3 h-100 d-flex flex-column align-items-center text-decoration-none">
+                                            <i class="bi bi-people fa-2x mb-2"></i>
+                                            <span class="small fw-semibold">Manage Users</span>
+                                        </a>
+                                    </div>
+                                    <div class="col-6">
+                                        <a href="{{ url_for('ecommerce.create') }}" class="btn btn-outline-success w-100 rounded-3 p-3 h-100 d-flex flex-column align-items-center text-decoration-none">
+                                            <i class="bi bi-plus-circle fa-2x mb-2"></i>
+                                            <span class="small fw-semibold">Add Product</span>
+                                        </a>
+                                    </div>
+                                    <div class="col-6">
+                                        <a href="{{ url_for('blog.blog_list') }}" class="btn btn-outline-info w-100 rounded-3 p-3 h-100 d-flex flex-column align-items-center text-decoration-none">
+                                            <i class="bi bi-pencil-square fa-2x mb-2"></i>
+                                            <span class="small fw-semibold">Create Post</span>
+                                        </a>
+                                    </div>
+                                    <div class="col-6">
+                                        <a href="#" class="btn btn-outline-warning w-100 rounded-3 p-3 h-100 d-flex flex-column align-items-center text-decoration-none">
+                                            <i class="bi bi-graph-up fa-2x mb-2"></i>
+                                            <span class="small fw-semibold">View Reports</span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Chart.js for analytics -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Count-up animation for KPI numbers
+    document.querySelectorAll('.count-up').forEach(el => {
+        const target = parseInt(el.getAttribute('data-target') || '0', 10);
+        const durationMs = 900;
+        const startTs = performance.now();
+        const startVal = 0;
+        const format = (n) => new Intl.NumberFormat().format(Math.round(n));
+        function tick(now) {
+            const p = Math.min(1, (now - startTs) / durationMs);
+            const eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = format(startVal + (target - startVal) * eased);
+            if (p < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+    });
+
+    // Sales Chart
+    const salesCtx = document.getElementById('salesChart');
+    if (salesCtx) {
+        const chartLabels = {{ chart_labels|tojson }};
+        const chartData = {{ chart_data|tojson }};
+        
+        new Chart(salesCtx.getContext('2d'), {
+            type: 'line',
+            data: {
+                labels: chartLabels.length > 0 ? chartLabels : ['No data'],
+                datasets: [{
+                    label: 'Sales (PKR)',
+                    data: chartData.length > 0 ? chartData : [0],
+                    borderColor: '#198754',
+                    backgroundColor: 'rgba(25, 135, 84, 0.1)',
+                    tension: 0.4,
+                    fill: true,
+                    pointRadius: 5,
+                    pointHoverRadius: 7
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'top'
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return 'Sales: PKR ' + context.parsed.y.toFixed(2);
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return 'PKR ' + value.toFixed(2);
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    }
+});
+</script>
+
+<style>
+.admin-dashboard {
+    background-color: #f8f9fa;
+}
+
+.stat-card {
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1) !important;
+}
+
+.nav-link {
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+    transform: translateX(4px);
+}
+
+@media (max-width: 768px) {
+    .admin-dashboard .row > div:first-child {
+        order: 2;
+    }
+    .admin-dashboard .row > div:last-child {
+        order: 1;
+    }
+}
+</style>
+{% endblock %}

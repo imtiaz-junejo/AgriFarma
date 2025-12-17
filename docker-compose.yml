@@ -1,0 +1,16 @@
+services:
+  web:
+    image: python:3.11-slim
+    working_dir: /app
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=development
+      - SECRET_KEY=${SECRET_KEY:-dev-secret-key-change-in-production}
+      - DATABASE_URL=sqlite:////app/database/agrifarma.db
+    volumes:
+      - .:/app
+    command: >
+      bash -c "pip install --no-cache-dir -r requirements.txt &&
+               python app.py"
+    restart: unless-stopped

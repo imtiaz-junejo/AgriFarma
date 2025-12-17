@@ -1,0 +1,16 @@
+Flask==2.3.3
+Flask-SQLAlchemy==3.0.3
+Flask-Migrate==4.0.4
+Flask-WTF==1.1.1
+WTForms==3.0.1
+Flask-Login==0.6.3
+Werkzeug==2.3.7
+numpy<2.0.0
+pandas==2.0.3
+Pillow==10.0.1
+email-validator==2.3.0
+pytest==7.4.3
+
+# Note: Chart.js is loaded via CDN in templates (no Python package needed)
+# For email functionality, install Flask-Mail if needed:
+# Flask-Mail==0.9.1

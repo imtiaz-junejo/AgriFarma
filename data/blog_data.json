@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "title": "Sustainable Farming Practices in Sindh",
+    "content": "Sustainable farming is crucial for the long-term health of our agricultural lands. In Sindh, farmers are adopting various practices to ensure soil health and water conservation...",
+    "author_id": 2,
+    "category": "Sustainable Agriculture",
+    "attachments": ["static/uploads/blog/sustainable_farming.pdf"],
+    "created_at": "2024-01-10T10:00:00Z",
+    "is_published": true
+  },
+  {
+    "id": 2,
+    "title": "Modern Irrigation Techniques",
+    "content": "With water scarcity becoming a major issue, modern irrigation techniques are essential. Drip irrigation and sprinkler systems can save up to 50% water...",
+    "author_id": 5,
+    "category": "Irrigation",
+    "attachments": ["static/uploads/blog/irrigation_guide.pdf", "static/uploads/blog/irrigation_diagram.jpg"],
+    "created_at": "2024-01-12T14:30:00Z",
+    "is_published": true
+  },
+  {
+    "id": 3,
+    "title": "Organic Pest Control Methods",
+    "content": "Chemical pesticides can harm the environment and human health. Learn about natural alternatives for pest control in organic farming...",
+    "author_id": 2,
+    "category": "Pest Management",
+    "attachments": ["static/uploads/blog/pest_control_methods.pdf"],
+    "created_at": "2024-01-15T09:15:00Z",
+    "is_published": false
+  }
+]

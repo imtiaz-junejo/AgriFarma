@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block title %}{{ product.title }} - AgriFarma{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <div class="row">
+    <!-- Product Images -->
+    <div class="col-lg-6">
+      <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-body p-0">
+          {% if product.get_images() %}
+          <div id="productCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+              {% for image in product.get_images() %}
+              <div class="carousel-item {% if loop.first %}active{% endif %}">
+                <img src="{{ image|product_image }}" class="d-block w-100" alt="{{ product.title }}" style="height: 400px; object-fit: cover;" onerror="this.src='{{ url_for('static', filename='images/marketplace/placeholder.jpg') }}'">
+              </div>
+              {% endfor %}
+            </div>
+            {% if product.get_images()|length > 1 %}
+            <button class="carousel-control-prev" type="button" data-bs-target="#productCarousel" data-bs-slide="prev">
+              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#productCarousel" data-bs-slide="next">
+              <span class="carousel-control-next-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Next</span>
+            </button>
+            {% endif %}
+          </div>
+          {% else %}
+          <div class="text-center py-5 text-muted">
+            <i class="fas fa-image fa-3x mb-3"></i>
+            <p>No image available</p>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Details -->
+    <div class="col-lg-6">
+      <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <span class="badge bg-primary">{{ product.category or 'General' }}</span>
+            <small class="text-muted">Listed {{ product.created_at.strftime('%B %d, %Y') }}</small>
+          </div>
+
+          <h1 class="h3 mb-3">{{ product.title }}</h1>
+
+          <div class="mb-3">
+            <span class="h4 text-success">${{ "%.2f"|format(product.price) }}</span>
+            <small class="text-muted ms-2">{{ product.quantity }} available</small>
+          </div>
+
+          <div class="mb-4">
+            <h6>Description</h6>
+            <p class="text-muted">{{ product.description or 'No description available.' }}</p>
+          </div>
+
+          <div class="mb-4">
+            <h6>Seller Information</h6>
+            <p class="mb-1"><strong>{{ product.seller.name if product.seller else 'Unknown Seller' }}</strong></p>
+            {% if product.seller %}
+            <p class="text-muted small mb-0">{{ product.seller.profession or 'Farmer' }}</p>
+            <p class="text-muted small">{{ product.seller.location_city }}, {{ product.seller.location_state }}, {{ product.seller.location_country }}</p>
+            {% endif %}
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="d-grid gap-2">
+            <form method="post" action="{{ url_for('add_to_cart', product_id=product.id) }}">
+              <button type="submit" class="btn btn-success btn-lg w-100" {% if product.quantity <= 0 %}disabled{% endif %}>
+                {% if product.quantity <= 0 %}
+                  Out of Stock
+                {% else %}
+                  Add to Cart
+                {% endif %}
+              </button>
+            </form>
+
+            <div class="d-flex gap-2">
+              <a href="{{ url_for('cart') }}" class="btn btn-outline-primary flex-fill">View Cart</a>
+              <a href="{{ url_for('ecommerce.product_list') }}" class="btn btn-outline-secondary flex-fill">Back to Shop</a>
+            </div>
+          </div>
+
+          {% if current_user.is_authenticated and (current_user.id == product.seller_id or current_user.role == 'admin') %}
+          <hr>
+          <div class="d-flex gap-2">
+            <a href="{{ url_for('ecommerce.edit', product_id=product.id) }}" class="btn btn-outline-warning btn-sm">Edit Product</a>
+            <form method="post" action="{{ url_for('ecommerce.delete', product_id=product.id) }}" class="d-inline"
+                  onsubmit="return confirm('Are you sure you want to delete this product?')">
+              <button type="submit" class="btn btn-outline-danger btn-sm">Delete Product</button>
+            </form>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Related Products -->
+  <div class="row mt-5">
+    <div class="col-12">
+      <h4 class="mb-4">Related Products</h4>
+      <div class="row g-3">
+        <!-- This would be populated with related products in a real implementation -->
+        <div class="col-12">
+          <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body text-center text-muted">
+              <p>Related products will be shown here</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

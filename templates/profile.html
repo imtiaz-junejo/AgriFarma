@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block title %}Profile - AgriFarma{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-5">
+        <div class="col-12">
+            <h1 class="fw-bold text-primary mb-3">
+                <i class="bi bi-person-circle me-2"></i>My Profile
+            </h1>
+            <p class="text-muted lead">Manage your account information and settings.</p>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Profile Picture and Basic Info -->
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    {% if current_user.picture_path %}
+                        <img src="{{ url_for('static', filename='uploads/avatars/' + current_user.picture_path) }}" alt="Profile Picture" class="rounded-circle mb-3" style="width: 120px; height: 120px; object-fit: cover;">
+                    {% else %}
+                        <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 120px; height: 120px; font-size: 3rem;">
+                            <i class="bi bi-person"></i>
+                        </div>
+                    {% endif %}
+                    <h4 class="fw-bold mb-1">{{ current_user.name }}</h4>
+                    <p class="text-muted mb-2">{{ current_user.email }}</p>
+                    <span class="badge bg-{{ 'success' if current_user.role == 'consultant' else 'primary' if current_user.role == 'admin' else 'secondary' }} fs-6">
+                        {{ current_user.role.title() }}
+                    </span>
+                    {% if current_user.is_consultant() and not current_user.is_approved %}
+                        <br><small class="text-warning mt-2 d-block">Pending Approval</small>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Details -->
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">
+                        <i class="bi bi-info-circle me-2"></i>Profile Information
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold text-muted">Full Name</label>
+                            <p class="mb-0">{{ current_user.name }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold text-muted">Email Address</label>
+                            <p class="mb-0">{{ current_user.email }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold text-muted">Mobile Number</label>
+                            <p class="mb-0">{{ current_user.mobile or 'Not provided' }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold text-muted">Profession</label>
+                            <p class="mb-0">{{ current_user.profession or 'Not specified' }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold text-muted">Expertise Level</label>
+                            <p class="mb-0">
+                                <span class="badge bg-info">{{ current_user.expertise_level.title() if current_user.expertise_level else 'Not specified' }}</span>
+                            </p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold text-muted">Member Since</label>
+                            <p class="mb-0">{{ current_user.joined_at.strftime('%B %d, %Y') }}</p>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold text-muted">Location</label>
+                            <p class="mb-0">
+                                {% if current_user.location_city or current_user.location_state or current_user.location_country %}
+                                    {{ [current_user.location_city, current_user.location_state, current_user.location_country] | select | join(', ') }}
+                                {% else %}
+                                    Not specified
+                                {% endif %}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Account Status -->
+            <div class="card border-0 shadow-sm mt-4">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">
+                        <i class="bi bi-shield-check me-2"></i>Account Status
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold text-muted">Account Status</label>
+                            <p class="mb-0">
+                                <span class="badge bg-{{ 'success' if current_user.is_active else 'danger' }}">
+                                    {{ 'Active' if current_user.is_active else 'Inactive' }}
+                                </span>
+                            </p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold text-muted">Role</label>
+                            <p class="mb-0">
+                                <span class="badge bg-{{ 'success' if current_user.role == 'consultant' else 'primary' if current_user.role == 'admin' else 'secondary' }}">
+                                    {{ current_user.role.title() }}
+                                </span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="d-flex gap-3 justify-content-center">
+                <a href="{{ url_for('dashboard') }}" class="btn btn-outline-primary">
+                    <i class="bi bi-arrow-left me-2"></i>Back to Dashboard
+                </a>
+                <!-- Future: Edit Profile button -->
+                <!-- <a href="#" class="btn btn-primary">
+                    <i class="bi bi-pencil me-2"></i>Edit Profile
+                </a> -->
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

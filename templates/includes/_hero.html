@@ -1,0 +1,71 @@
+<!-- Hero Section - Full width with m-3 margins -->
+<section class="hero-section" style="width: 100%; margin: 0.75rem 0;">
+    <div class="container-fluid px-3">
+        <div class="row align-items-center g-3">
+            <!-- Left: Text Content -->
+            <div class="col-lg-6">
+                <div class="hero-content pe-lg-3">
+                    <h1 class="fw-bold text-primary mb-3" style="font-size: 2.25rem; line-height: 1.2;">
+                        Transform Your Farming with <span class="text-secondary">AgriFarma</span>
+                    </h1>
+                    <p class="text-muted mb-3" style="font-size: 1rem; line-height: 1.6;">
+                        Connect with experts, access knowledge, and grow your agricultural business with our comprehensive platform designed for modern farmers.
+                    </p>
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        <a href="{{ url_for('auth.register') }}" class="btn btn-primary px-4 py-2">
+                            <i class="bi bi-arrow-right-circle me-2"></i>Get Started Free
+                        </a>
+                        <a href="{{ url_for('auth.login') }}" class="btn btn-outline-success px-4 py-2">
+                            <i class="bi bi-box-arrow-in-right me-2"></i>Login
+                        </a>
+                    </div>
+                    <div class="d-flex flex-wrap gap-3 mt-3">
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-check-circle-fill text-secondary me-2" style="font-size: 1rem;"></i>
+                            <span class="text-muted small">Free to Join</span>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-check-circle-fill text-secondary me-2" style="font-size: 1rem;"></i>
+                            <span class="text-muted small">Expert Support</span>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-check-circle-fill text-secondary me-2" style="font-size: 1rem;"></i>
+                            <span class="text-muted small">Community Driven</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right: Image with Floating Stats Cards - Reduced height for better visibility -->
+            <div class="col-lg-6 position-relative">
+                <div class="hero-image-wrapper position-relative">
+                    <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=800&h=600&fit=crop" 
+                         alt="Modern Farming" 
+                         class="img-fluid rounded-3 shadow-lg hero-main-image"
+                         style="width: 100%; max-height: 450px; object-fit: cover;"
+                         onerror="this.src='https://via.placeholder.com/800x450/EFE3C2/123524?text=Modern+Farming'">
+                    
+                    <!-- Floating Stats Cards - Adjusted positioning for better alignment -->
+                    <!-- <div class="position-absolute d-none d-lg-block hero-stat-card-1" style="top: 8%; right: -3%; z-index: 10;">
+                        <div class="card border-0 shadow-lg rounded-2" style="background: white; min-width: 140px;">
+                            <div class="card-body p-2 text-center">
+                                <h3 class="fw-bold text-primary mb-0" style="font-size: 1.375rem;">10K+</h3>
+                                <p class="text-muted small mb-0" style="font-size: 0.75rem;">Active Farmers</p>
+                            </div>
+                        </div>
+                    </div>
+                     -->
+                    <!-- <div class="position-absolute d-none d-lg-block hero-stat-card-2" style="bottom: 12%; left: -3%; z-index: 10;">
+                        <div class="card border-0 shadow-lg rounded-2" style="background: white; min-width: 140px;">
+                            <div class="card-body p-2 text-center">
+                                <h3 class="fw-bold text-secondary mb-0" style="font-size: 1.375rem;">500+</h3>
+                                <p class="text-muted small mb-0" style="font-size: 0.75rem;">Expert Consultants</p>
+                            </div>
+                        </div>
+                    </div> -->
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

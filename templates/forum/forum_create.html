@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+{% block title %}💬 Start New Discussion | AgriFarma{% endblock %}
+{% block content %}
+
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-12 col-lg-9 col-xl-8">
+        <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+          
+          <!-- Header -->
+          <div class="card-header bg-white border-0 py-4 text-center">
+            <h3 class="fw-bold text-success mb-1">
+              <i class="bi bi-chat-dots me-2"></i>Start a New Discussion
+            </h3>
+            <p class="text-muted mb-0">Ask a question, share an idea, or help the farming community 🌾</p>
+          </div>
+
+          <!-- Body -->
+          <div class="card-body p-4">
+            <form method="POST" id="discussionForm">
+
+              <!-- Title -->
+              <div class="mb-4">
+                <label for="titleInput" class="form-label fw-semibold">Discussion Title <span class="text-danger">*</span></label>
+                <input id="titleInput" name="title" class="form-control form-control-lg" maxlength="120"
+                  placeholder="e.g., Best practices for drip irrigation in hot climates" required>
+                <div class="form-text d-flex justify-content-between">
+                  <span>Be concise and descriptive.</span>
+                  <span><span id="titleCount">0</span>/120</span>
+                </div>
+              </div>
+
+              <!-- Category + Tags -->
+              <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                  <label for="categorySelect" class="form-label fw-semibold">Category <span class="text-danger">*</span></label>
+                  <select id="categorySelect" name="category_id" class="form-select" required>
+                    <option value="">Select a category</option>
+                    {% for c in categories %}
+                      <option value="{{ c.id }}">{{ c.name }}</option>
+                    {% endfor %}
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label for="tagsInput" class="form-label fw-semibold">Tags (optional)</label>
+                  <input id="tagsInput" name="tags" class="form-control" placeholder="e.g., irrigation, soil, pest-control">
+                  <small class="text-muted">Use commas to separate tags.</small>
+                </div>
+              </div>
+
+              <!-- Body -->
+              <div class="mb-4">
+                <label for="bodyInput" class="form-label fw-semibold">Details <span class="text-danger">*</span></label>
+                <textarea id="bodyInput" name="body" rows="8" class="form-control"
+                  placeholder="Describe your question or topic. Include details like crop type, location, or season."
+                  required></textarea>
+                <div class="form-text d-flex justify-content-between">
+                  <span>Keep it respectful, helpful, and clear.</span>
+                  <span><span id="bodyCount">0</span> characters</span>
+                </div>
+              </div>
+
+              <!-- Optional Media Upload -->
+              <div class="mb-4">
+                <label class="form-label fw-semibold">Attach Media (optional)</label>
+                <input type="file" name="media" class="form-control" multiple accept="image/*,video/*,audio/*">
+                <small class="text-muted">You can attach up to 5 images or videos.</small>
+                <div id="mediaPreview" class="d-flex flex-wrap gap-3 mt-3"></div>
+              </div>
+
+              <!-- Buttons -->
+              <div class="d-flex justify-content-end gap-3 pt-3 border-top">
+                <a href="{{ url_for('forum.forum_list') }}" class="btn btn-outline-secondary px-4">
+                  <i class="bi bi-x-circle me-1"></i>Cancel
+                </a>
+                <button type="submit" class="btn btn-success px-4">
+                  <i class="bi bi-send-check me-1"></i>Publish Thread
+                </button>
+              </div>
+
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Live Character Counters + Media Preview -->
+<script>
+  (function(){
+    const title = document.getElementById('titleInput');
+    const titleCount = document.getElementById('titleCount');
+    const body = document.getElementById('bodyInput');
+    const bodyCount = document.getElementById('bodyCount');
+
+    const updateCount = (input, counter) => { if (input && counter) counter.textContent = input.value.length; };
+    if (title) title.addEventListener('input', () => updateCount(title, titleCount));
+    if (body) body.addEventListener('input', () => updateCount(body, bodyCount));
+    updateCount(title, titleCount);
+    updateCount(body, bodyCount);
+
+    // Media preview
+    const mediaInput = document.querySelector('input[name="media"]');
+    const mediaPreview = document.getElementById('mediaPreview');
+    if (mediaInput && mediaPreview) {
+      mediaInput.addEventListener('change', () => {
+        mediaPreview.innerHTML = '';
+        [...mediaInput.files].slice(0,5).forEach(file => {
+          const ext = file.name.split('.').pop().toLowerCase();
+          const box = document.createElement('div');
+          box.className = 'border rounded shadow-sm d-flex align-items-center justify-content-center';
+          box.style.width = '120px';
+          box.style.height = '100px';
+          if (['jpg','jpeg','png','gif','webp'].includes(ext)) {
+            const img = document.createElement('img');
+            img.src = URL.createObjectURL(file);
+            img.style.maxWidth = '100%';
+            img.style.maxHeight = '100%';
+            img.onload = () => URL.revokeObjectURL(img.src);
+            box.appendChild(img);
+          } else {
+            box.innerHTML = `<span class="text-muted small">${ext.toUpperCase()}</span>`;
+          }
+          mediaPreview.appendChild(box);
+        });
+      });
+    }
+  })();
+</script>
+
+<style>
+  textarea.form-control {
+    min-height: 180px;
+    resize: vertical;
+  }
+  #mediaPreview img {
+    border-radius: 0.5rem;
+  }
+  .card {
+    transition: all 0.2s ease-in-out;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0.75rem 1.25rem rgba(0,0,0,0.08);
+  }
+</style>
+
+{% endblock %}

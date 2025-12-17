@@ -1,0 +1,236 @@
+{% extends "base.html" %}
+
+{% block title %}Marketplace - AgriFarma{% endblock %}
+
+{% block content %}
+<div class="container mt-3">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                <div>
+                    <h1 class="fw-bold text-primary mb-2">
+                        <i class="bi bi-shop me-2"></i>Marketplace
+                    </h1>
+                    <p class="text-muted">Buy and sell agricultural products</p>
+                </div>
+                {% if current_user.is_authenticated %}
+                <a href="{{ url_for('ecommerce.create') }}" class="btn btn-primary btn-lg">
+                    <i class="bi bi-plus-circle me-2"></i>Sell Product
+                </a>
+                {% else %}
+                <a href="{{ url_for('auth.login') }}" class="btn btn-outline-primary btn-lg">
+                    <i class="bi bi-box-arrow-in-right me-2"></i>Login to Sell
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Search and Filter -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <form method="get" action="{{ url_for('ecommerce.product_list') }}" class="row g-3">
+                        <div class="col-md-5">
+                            <label for="search" class="form-label fw-semibold">
+                                <i class="bi bi-search me-2"></i>Search Products
+                            </label>
+                            <input type="text" name="q" id="search" value="{{ q or '' }}" class="form-control" placeholder="Search products...">
+                        </div>
+                        <div class="col-md-3">
+                            <label for="category" class="form-label fw-semibold">
+                                <i class="bi bi-folder me-2"></i>Category
+                            </label>
+                            <input type="text" name="category" id="category" value="{{ category or '' }}" class="form-control" placeholder="e.g., Vegetables, Fruits">
+                        </div>
+                        <div class="col-md-2">
+                            <label for="sort" class="form-label fw-semibold">
+                                <i class="bi bi-sort-down me-2"></i>Sort By
+                            </label>
+                            <select name="sort" id="sort" class="form-select">
+                                <option value="newest" {{ 'selected' if sort=='newest' else '' }}>Newest</option>
+                                <option value="price_asc" {{ 'selected' if sort=='price_asc' else '' }}>Price: Low to High</option>
+                                <option value="price_desc" {{ 'selected' if sort=='price_desc' else '' }}>Price: High to Low</option>
+                                <option value="title_asc" {{ 'selected' if sort=='title_asc' else '' }}>Title: A-Z</option>
+                                <option value="title_desc" {{ 'selected' if sort=='title_desc' else '' }}>Title: Z-A</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2 d-flex align-items-end">
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="bi bi-search me-2"></i>Search
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Products Grid -->
+    {% if products %}
+    <div class="row g-4">
+        {% for product in products %}
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+            <div class="card border-0 shadow-sm h-100">
+                <!-- Product Image - Fixed 4:3 Aspect Ratio -->
+                <div class="position-relative" style="overflow: hidden;">
+                    {% if product.get_images() %}
+                    <img src="{{ product.get_images()[0]|product_image }}" 
+                         class="card-img-top w-100" 
+                         style="aspect-ratio: 4/3; object-fit: cover; display: block;" 
+                         alt="{{ product.title }}"
+                         onerror="this.src='https://via.placeholder.com/400x300?text=No+Image'">
+                    {% else %}
+                    <img src="https://via.placeholder.com/400x300/EFE3C2/123524?text={{ product.title|urlencode }}" 
+                         class="card-img-top w-100" 
+                         style="aspect-ratio: 4/3; object-fit: cover; display: block;" 
+                         alt="{{ product.title }}">
+                    {% endif %}
+                    {% if product.quantity <= 5 %}
+                    <span class="badge bg-warning position-absolute top-0 end-0 m-2">Low Stock</span>
+                    {% elif product.quantity == 0 %}
+                    <span class="badge bg-danger position-absolute top-0 end-0 m-2">Out of Stock</span>
+                    {% endif %}
+                </div>
+                
+                <div class="card-body d-flex flex-column p-3">
+                    <!-- Title and Badge in Same Row -->
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <!-- Product Title -->
+                        <h5 class="card-title fw-bold mb-0 flex-grow-1 me-2" style="font-size: 0.9375rem; line-height: 1.4;">
+                            {% if product.id %}
+                            <a href="{{ url_for('ecommerce.product_detail', product_id=product.id) }}"
+                               class="text-decoration-none text-primary">
+                                {{ product.title }}
+                            </a>
+                            {% else %}
+                            <span class="text-primary">{{ product.title }}</span>
+                            {% endif %}
+                        </h5>
+                        <!-- Category Badge -->
+                        {% if product.category %}
+                        <span class="badge bg-secondary" style="font-size: 0.7rem; white-space: nowrap;">{{ product.category }}</span>
+                        {% endif %}
+                    </div>
+                    
+                    <!-- Price and Stock -->
+                    <div class="mb-3">
+                        <div class="d-flex align-items-baseline gap-2 mb-1">
+                            <span class="fw-bold text-primary" style="font-size: 1.125rem;">PKR {{ "%.2f"|format(product.price) }}</span>
+                        </div>
+                        {% if product.quantity > 0 %}
+                        <small class="text-muted" style="font-size: 0.75rem;">
+                            <i class="bi bi-check-circle-fill text-success me-1"></i>In Stock ({{ product.quantity }})
+                        </small>
+                        {% else %}
+                        <small class="text-danger" style="font-size: 0.75rem;">
+                            <i class="bi bi-x-circle-fill me-1"></i>Out of Stock
+                        </small>
+                        {% endif %}
+                    </div>
+                    
+                    <!-- Action Button -->
+                    <div class="mt-auto">
+                        {% if product.id %}
+                        <a href="{{ url_for('ecommerce.product_detail', product_id=product.id) }}"
+                           class="btn btn-primary w-100 mb-2" style="font-size: 0.875rem; padding: 0.5rem;">
+                            <i class="bi bi-eye me-2"></i>View Details
+                        </a>
+                        {% else %}
+                        <button class="btn btn-primary w-100 mb-2" disabled style="font-size: 0.875rem; padding: 0.5rem;">
+                            <i class="bi bi-eye me-2"></i>View Details
+                        </button>
+                        {% endif %}
+                        {% if current_user.is_authenticated and product.id and (product.seller_id == current_user.id or current_user.is_admin()) %}
+                        <div class="d-flex justify-content-between gap-2">
+                            <a href="{{ url_for('ecommerce.edit', product_id=product.id) }}"
+                               class="btn btn-outline-secondary btn-sm flex-fill">
+                                <i class="bi bi-pencil me-1"></i>Edit
+                            </a>
+                            <form method="post"
+                                  action="{{ url_for('ecommerce.delete', product_id=product.id) }}"
+                                  onsubmit="return confirm('Are you sure you want to delete this product?')"
+                                  class="d-inline flex-fill">
+                                <button type="submit" class="btn btn-outline-danger btn-sm w-100">
+                                    <i class="bi bi-trash me-1"></i>Delete
+                                </button>
+                            </form>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Pagination -->
+    {% if pagination %}
+    <nav aria-label="Product pagination" class="mt-5">
+        <ul class="pagination justify-content-center">
+            {% if pagination.has_prev %}
+            <li class="page-item">
+                <a class="page-link" href="{{ url_for('ecommerce.product_list', page=pagination.prev_num, q=q, category=category, sort=sort) }}">
+                    <i class="bi bi-chevron-left"></i> Previous
+                </a>
+            </li>
+            {% else %}
+            <li class="page-item disabled">
+                <span class="page-link"><i class="bi bi-chevron-left"></i> Previous</span>
+            </li>
+            {% endif %}
+
+            {% for page_num in pagination.iter_pages(left_edge=1, right_edge=1, left_current=2, right_current=2) %}
+            {% if page_num %}
+            <li class="page-item {{ 'active' if page_num == pagination.page else '' }}">
+                <a class="page-link" href="{{ url_for('ecommerce.product_list', page=page_num, q=q, category=category, sort=sort) }}">{{ page_num }}</a>
+            </li>
+            {% else %}
+            <li class="page-item disabled">
+                <span class="page-link">...</span>
+            </li>
+            {% endif %}
+            {% endfor %}
+
+            {% if pagination.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="{{ url_for('ecommerce.product_list', page=pagination.next_num, q=q, category=category, sort=sort) }}">
+                    Next <i class="bi bi-chevron-right"></i>
+                </a>
+            </li>
+            {% else %}
+            <li class="page-item disabled">
+                <span class="page-link">Next <i class="bi bi-chevron-right"></i></span>
+            </li>
+            {% endif %}
+        </ul>
+    </nav>
+    {% endif %}
+
+    {% else %}
+    <!-- Empty State -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center py-5">
+                    <i class="bi bi-inbox text-muted" style="font-size: 4rem;"></i>
+                    <h4 class="mt-4 mb-2">No products available</h4>
+                    <p class="text-muted mb-4">Be the first to list a product in our marketplace!</p>
+                    {% if current_user.is_authenticated %}
+                    <a href="{{ url_for('ecommerce.create') }}" class="btn btn-primary btn-lg">
+                        <i class="bi bi-plus-circle me-2"></i>List First Product
+                    </a>
+                    {% else %}
+                    <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-lg">
+                        <i class="bi bi-person-plus me-2"></i>Register to Get Started
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

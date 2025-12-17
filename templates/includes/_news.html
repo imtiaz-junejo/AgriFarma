@@ -1,0 +1,100 @@
+<!-- News Section -->
+<section class="news-section py-5">
+    <div class="container">
+        <!-- Section Header -->
+        <div class="d-flex justify-content-between align-items-center mb-5">
+            <div>
+                <h2 class="fw-bold text-primary mb-3" style="font-size: 2rem;">Latest News & Articles</h2>
+                <p class="text-muted" style="font-size: 1rem;">
+                    Stay updated with the latest farming trends and insights
+                </p>
+            </div>
+            <a href="{{ url_for('blog.blog_list') }}" class="btn btn-outline-primary">
+                View All <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+        </div>
+        
+        <!-- News Grid -->
+        <div class="row g-4">
+            <!-- News Item 1 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card border-0 shadow-sm h-100 news-card">
+                    <img src="https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=600&h=400&fit=crop" 
+                         alt="Farming Innovation" 
+                         class="card-img-top"
+                         style="height: 200px; object-fit: cover;"
+                         onerror="this.src='https://via.placeholder.com/600x400/EFE3C2/123524?text=Farming+Innovation'">
+                    <div class="card-body p-4">
+                        <span class="badge bg-primary mb-2">Technology</span>
+                        <h5 class="fw-bold text-primary mb-3" style="font-size: 1.125rem;">
+                            <a href="{{ url_for('blog.blog_list') }}" class="text-decoration-none text-primary">
+                                Latest Innovations in Smart Farming
+                            </a>
+                        </h5>
+                        <p class="text-muted small mb-3" style="line-height: 1.6;">
+                            Discover how technology is revolutionizing modern agriculture and improving efficiency.
+                        </p>
+                        <div class="d-flex align-items-center text-muted small">
+                            <i class="bi bi-calendar me-2"></i>
+                            <span>Nov 10, 2024</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- News Item 2 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card border-0 shadow-sm h-100 news-card">
+                    <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=600&h=400&fit=crop" 
+                         alt="Sustainable Practices" 
+                         class="card-img-top"
+                         style="height: 200px; object-fit: cover;"
+                         onerror="this.src='https://via.placeholder.com/600x400/EFE3C2/123524?text=Sustainable+Practices'">
+                    <div class="card-body p-4">
+                        <span class="badge bg-secondary mb-2">Sustainability</span>
+                        <h5 class="fw-bold text-primary mb-3" style="font-size: 1.125rem;">
+                            <a href="{{ url_for('blog.blog_list') }}" class="text-decoration-none text-primary">
+                                Sustainable Farming Practices for 2024
+                            </a>
+                        </h5>
+                        <p class="text-muted small mb-3" style="line-height: 1.6;">
+                            Learn about eco-friendly farming methods that benefit both your crops and the environment.
+                        </p>
+                        <div class="d-flex align-items-center text-muted small">
+                            <i class="bi bi-calendar me-2"></i>
+                            <span>Nov 8, 2024</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- News Item 3 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card border-0 shadow-sm h-100 news-card">
+                    <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=600&h=400&fit=crop" 
+                         alt="Market Trends" 
+                         class="card-img-top"
+                         style="height: 200px; object-fit: cover;"
+                         onerror="this.src='https://via.placeholder.com/600x400/EFE3C2/123524?text=Market+Trends'">
+                    <div class="card-body p-4">
+                        <span class="badge bg-accent mb-2" style="background-color: var(--accent);">Market</span>
+                        <h5 class="fw-bold text-primary mb-3" style="font-size: 1.125rem;">
+                            <a href="{{ url_for('blog.blog_list') }}" class="text-decoration-none text-primary">
+                                Agricultural Market Trends and Outlook
+                            </a>
+                        </h5>
+                        <p class="text-muted small mb-3" style="line-height: 1.6;">
+                            Stay informed about current market trends and make better business decisions.
+                        </p>
+                        <div class="d-flex align-items-center text-muted small">
+                            <i class="bi bi-calendar me-2"></i>
+                            <span>Nov 5, 2024</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+

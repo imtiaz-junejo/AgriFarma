@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+
+{% block title %}Discussion Forum - AgriFarma{% endblock %}
+
+{% block content %}
+<div class="container" style="margin-top: 1rem;">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                <div>
+                    <h1 class="fw-bold text-primary mb-2">
+                        <i class="bi bi-chat-dots me-2"></i>Discussion Forum
+                    </h1>
+                    <p class="text-muted">Connect with fellow farmers and share your experiences</p>
+                </div>
+                {% if current_user.is_authenticated %}
+                <a href="{{ url_for('forum.create_thread') }}" class="btn btn-primary btn-lg">
+                    <i class="bi bi-plus-circle me-2"></i>New Discussion
+                </a>
+                {% else %}
+                <a href="{{ url_for('auth.login') }}" class="btn btn-outline-primary btn-lg">
+                    <i class="bi bi-box-arrow-in-right me-2"></i>Login to Post
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Search and Filter -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <form method="get" action="{{ url_for('forum.forum_list') }}" class="row g-3">
+                        <div class="col-md-6">
+                            <label for="search" class="form-label fw-semibold">
+                                <i class="bi bi-search me-2"></i>Search Discussions
+                            </label>
+                            <input type="text" name="q" id="search" value="{{ q or '' }}" class="form-control" placeholder="Search by title or content...">
+                        </div>
+                        <div class="col-md-4">
+                            <label for="category" class="form-label fw-semibold">
+                                <i class="bi bi-folder me-2"></i>Category
+                            </label>
+                            <select name="category" id="category" class="form-select">
+                                <option value="">All Categories</option>
+                                <option value="General" {{ 'selected' if category == 'General' else '' }}>General</option>
+                                <option value="Agriculture" {{ 'selected' if category == 'Agriculture' else '' }}>Agriculture</option>
+                                <option value="Technology" {{ 'selected' if category == 'Technology' else '' }}>Technology</option>
+                                <option value="Market" {{ 'selected' if category == 'Market' else '' }}>Market</option>
+                                <option value="Pest Management" {{ 'selected' if category == 'Pest Management' else '' }}>Pest Management</option>
+                                <option value="Irrigation" {{ 'selected' if category == 'Irrigation' else '' }}>Irrigation</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2 d-flex align-items-end">
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="bi bi-search me-2"></i>Search
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Threads List -->
+    {% if posts %}
+    <div class="row g-4">
+        {% for post in posts %}
+        <div class="col-12">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div class="flex-grow-1">
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <span class="badge bg-primary">{{ post.category or 'Uncategorized' }}</span>
+                                {% if post.subcategory %}
+                                <span class="badge bg-secondary">{{ post.subcategory }}</span>
+                                {% endif %}
+                                <small class="text-muted">
+                                    <i class="bi bi-calendar me-1"></i>{{ post.created_at.strftime('%B %d, %Y') }}
+                                </small>
+                            </div>
+                            <h4 class="card-title mb-2">
+                                <a href="{{ url_for('forum.thread_detail', post_id=post.id) }}" class="text-decoration-none text-primary">
+                                    {{ post.title }}
+                                </a>
+                            </h4>
+                            <p class="card-text text-muted mb-3">
+                                {{ post.content | truncate(200) }}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="d-flex align-items-center gap-3">
+                            <small class="text-muted">
+                                <i class="bi bi-person me-1"></i>{{ post.author.name if post.author else 'Unknown' }}
+                            </small>
+                            <small class="text-muted">
+                                <i class="bi bi-chat-left-text me-1"></i>{{ post.replies|length if post.replies is defined and post.replies else (post.replies_count if post.replies_count is defined else 0) }} replies
+                            </small>
+                        </div>
+                        <a href="{{ url_for('forum.thread_detail', post_id=post.id) }}" class="btn btn-outline-primary">
+                            View Discussion <i class="bi bi-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Pagination -->
+    {% if pagination %}
+    <nav aria-label="Forum pagination" class="mt-5">
+        <ul class="pagination justify-content-center">
+            {% if pagination.has_prev %}
+            <li class="page-item">
+                <a class="page-link" href="{{ url_for('forum.forum_list', page=pagination.prev_num, q=q, category=category) }}">
+                    <i class="bi bi-chevron-left"></i> Previous
+                </a>
+            </li>
+            {% else %}
+            <li class="page-item disabled">
+                <span class="page-link"><i class="bi bi-chevron-left"></i> Previous</span>
+            </li>
+            {% endif %}
+
+            {% for page_num in pagination.iter_pages(left_edge=1, right_edge=1, left_current=2, right_current=2) %}
+            {% if page_num %}
+            <li class="page-item {{ 'active' if page_num == pagination.page else '' }}">
+                <a class="page-link" href="{{ url_for('forum.forum_list', page=page_num, q=q, category=category) }}">{{ page_num }}</a>
+            </li>
+            {% else %}
+            <li class="page-item disabled">
+                <span class="page-link">...</span>
+            </li>
+            {% endif %}
+            {% endfor %}
+
+            {% if pagination.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="{{ url_for('forum.forum_list', page=pagination.next_num, q=q, category=category) }}">
+                    Next <i class="bi bi-chevron-right"></i>
+                </a>
+            </li>
+            {% else %}
+            <li class="page-item disabled">
+                <span class="page-link">Next <i class="bi bi-chevron-right"></i></span>
+            </li>
+            {% endif %}
+        </ul>
+    </nav>
+    {% endif %}
+
+    {% else %}
+    <!-- Empty State -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center py-5">
+                    <i class="bi bi-chat-dots text-muted" style="font-size: 4rem;"></i>
+                    <h4 class="mt-4 mb-2">No discussions yet</h4>
+                    <p class="text-muted mb-4">Be the first to start a discussion!</p>
+                    {% if current_user.is_authenticated %}
+                    <a href="{{ url_for('forum.create_thread') }}" class="btn btn-primary btn-lg">
+                        <i class="bi bi-plus-circle me-2"></i>Start First Discussion
+                    </a>
+                    {% else %}
+                    <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-lg">
+                        <i class="bi bi-person-plus me-2"></i>Register to Get Started
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

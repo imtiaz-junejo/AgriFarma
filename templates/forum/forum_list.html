@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block title %}💬 Discussion Forum | AgriFarma{% endblock %}
+{% block content %}
+
+<section class="py-5 bg-light" style="margin-top: 1rem;">
+  <div class="container">
+    <div class="row g-4">
+
+      <!-- Main Forum Section -->
+      <div class="col-lg-8">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <div>
+            <h2 class="fw-bold text-success mb-1">Community Discussions</h2>
+            <p class="text-muted mb-0">Ask questions, share experiences, and connect with other farmers 🌾</p>
+          </div>
+          <a href="{{ url_for('forum.create') }}" class="btn btn-success px-4">
+            <i class="bi bi-plus-circle me-1"></i> New Thread
+          </a>
+        </div>
+
+        <!-- Search and Filter -->
+        <form class="d-flex flex-wrap gap-2 mb-4" method="get">
+          <input type="search" name="q" value="{{ q or '' }}" class="form-control flex-grow-1" placeholder="Search discussions by topic or keyword...">
+          <select name="cat" class="form-select" style="min-width: 180px;">
+            <option value="">All Categories</option>
+            {% for c in categories %}
+              <option value="{{ c.id }}" {{ 'selected' if cat_id and c.id==cat_id else '' }}>{{ c.name }}</option>
+            {% endfor %}
+          </select>
+          <button class="btn btn-outline-success"><i class="bi bi-search"></i> Apply</button>
+        </form>
+
+        <!-- Threads List -->
+        {% for t in threads %}
+        <div class="card border-0 shadow-sm rounded-4 mb-3 thread-card">
+          <div class="card-body p-4">
+            <div class="d-flex justify-content-between flex-wrap">
+              <div class="me-3">
+                <h5 class="fw-semibold mb-1">
+                  <a class="text-decoration-none text-dark hover-success" href="{{ url_for('forum.thread_detail', thread_id=t.id) }}">
+                    {{ t.title }}
+                  </a>
+                </h5>
+                <div class="text-muted small">
+                  <i class="bi bi-tag-fill text-success me-1"></i>{{ t.category.name if t.category else 'General' }} 
+                  • <i class="bi bi-calendar3 me-1"></i>{{ t.created_at.strftime('%b %d, %Y') }}
+                  {% if t.author %}
+                    • <i class="bi bi-person-circle me-1"></i>{{ t.author.username }}
+                  {% endif %}
+                </div>
+              </div>
+              <div class="text-success fw-semibold small align-self-start mt-1">
+                <i class="bi bi-chat-left-text me-1"></i>{{ t.replies|length }} replies
+              </div>
+            </div>
+          </div>
+        </div>
+        {% else %}
+        <div class="text-center text-muted py-5">
+          <i class="bi bi-emoji-frown fs-2 d-block mb-2"></i>
+          No discussions yet. Be the first to start one!
+        </div>
+        {% endfor %}
+      </div>
+
+      <!-- Sidebar -->
+      <div class="col-lg-4">
+
+        <!-- Categories -->
+        <div class="card border-0 shadow-sm rounded-4 mb-4">
+          <div class="card-header bg-white border-0 py-3 fw-semibold text-success">
+            <i class="bi bi-tags me-2"></i>Categories
+          </div>
+          <div class="list-group list-group-flush">
+            {% for c in categories %}
+            <a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="{{ url_for('forum.forum_list', cat=c.id) }}">
+              <span>{{ c.name }}</span>
+              <span class="badge bg-success bg-opacity-10 text-success border border-success">{{ c.threads|length }}</span>
+            </a>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- Latest Threads -->
+        <div class="card border-0 shadow-sm rounded-4">
+          <div class="card-header bg-white border-0 py-3 fw-semibold text-success">
+            <i class="bi bi-clock-history me-2"></i>Latest Threads
+          </div>
+          <div class="list-group list-group-flush">
+            {% for lt in latest %}
+            <a class="list-group-item list-group-item-action small" href="{{ url_for('forum.thread_detail', thread_id=lt.id) }}">
+              <i class="bi bi-chat-dots me-1 text-success"></i>{{ lt.title[:60] }}{% if lt.title|length > 60 %}...{% endif %}
+            </a>
+            {% else %}
+            <div class="text-center text-muted small py-3">No recent threads</div>
+            {% endfor %}
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .thread-card:hover {
+    transform: translateY(-2px);
+    transition: all 0.2s ease-in-out;
+    box-shadow: 0 0.75rem 1.25rem rgba(0, 0, 0, 0.08);
+  }
+  .hover-success:hover {
+    color: #198754 !important;
+  }
+  .badge {
+    font-size: 0.8rem;
+    border-radius: 0.5rem;
+  }
+</style>
+
+{% endblock %}

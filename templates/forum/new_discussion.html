@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}Create Discussion - AgriFarma{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header">
+                    <h2 class="mb-0">
+                        <i class="bi bi-plus-circle me-2"></i>Create New Discussion
+                    </h2>
+                    <p class="text-muted mb-0 mt-2">Start a new discussion thread</p>
+                </div>
+                <div class="card-body p-4 p-md-5">
+                    <form method="post" class="needs-validation" novalidate>
+                        <!-- Title -->
+                        <div class="mb-4">
+                            <label for="title" class="form-label fw-semibold">
+                                <i class="bi bi-type me-2"></i>Title <span class="text-danger">*</span>
+                            </label>
+                            <input type="text" 
+                                   name="title" 
+                                   id="title" 
+                                   class="form-control" 
+                                   placeholder="e.g., Best practices for drip irrigation"
+                                   minlength="6" 
+                                   maxlength="200" 
+                                   required>
+                            <div class="form-text">Be concise and specific (minimum 6 characters)</div>
+                        </div>
+
+                        <!-- Content -->
+                        <div class="mb-4">
+                            <label for="content" class="form-label fw-semibold">
+                                <i class="bi bi-file-text me-2"></i>Content <span class="text-danger">*</span>
+                            </label>
+                            <textarea name="content" 
+                                      id="content" 
+                                      class="form-control" 
+                                      rows="10" 
+                                      placeholder="Describe your question or topic with necessary details..."
+                                      minlength="20" 
+                                      required></textarea>
+                            <div class="form-text">Minimum 20 characters. Be respectful and on-topic.</div>
+                        </div>
+
+                        <!-- Category and Subcategory -->
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label for="category" class="form-label fw-semibold">
+                                    <i class="bi bi-folder me-2"></i>Category <span class="text-danger">*</span>
+                                </label>
+                                <input type="text" 
+                                       name="category" 
+                                       id="category" 
+                                       class="form-control" 
+                                       placeholder="e.g., Agriculture, Technology, Market"
+                                       required>
+                                <div class="form-text">Enter a category for your discussion</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="subcategory" class="form-label fw-semibold">
+                                    <i class="bi bi-folder2 me-2"></i>Subcategory
+                                </label>
+                                <input type="text" 
+                                       name="subcategory" 
+                                       id="subcategory" 
+                                       class="form-control" 
+                                       placeholder="e.g., Irrigation, Pest Control">
+                                <div class="form-text">Optional: Add a subcategory</div>
+                            </div>
+                        </div>
+
+                        <!-- Submit Buttons -->
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="bi bi-send me-2"></i>Create Discussion
+                            </button>
+                            <a href="{{ url_for('forum.forum_list') }}" class="btn btn-outline-secondary">
+                                <i class="bi bi-arrow-left me-2"></i>Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

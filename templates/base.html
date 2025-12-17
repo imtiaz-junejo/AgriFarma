@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>{% block title %}AgriFarma{% endblock %}</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="navbar-fixed-top">
+        <div class="container-fluid px-3">
+            <nav class="navbar navbar-expand-lg navbar-dark">
+                <div class="container-fluid">
+                    <a class="navbar-brand fw-bold me-4" href="/">🌾AgriFarma</a>
+                    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarNav">
+                        {% set current_path = request.path %}
+                        <ul class="navbar-nav me-auto mb-0">
+                            <li class="nav-item">
+                                <a class="nav-link {{ 'active' if current_path == '/' else '' }}" href="/" aria-current="page">Home</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ 'active' if current_path.startswith('/forum') else '' }}" href="/forum">Forum</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ 'active' if current_path.startswith('/blog') else '' }}" href="/blog">Blog</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ 'active' if current_path.startswith('/stories') else '' }}" href="/stories/">Stories</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ 'active' if current_path.startswith('/consultant') else '' }}" href="/consultant">Consultants</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ 'active' if current_path.startswith('/shop') else '' }}" href="/shop">Marketplace</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ 'active' if current_path.startswith('/about') else '' }}" href="/about">About</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ 'active' if current_path.startswith('/contact') else '' }}" href="/contact">Contact</a>
+                            </li>
+                        </ul>
+                        <ul class="navbar-nav mb-0">
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ url_for('cart') }}">
+                                    <i class="fas fa-shopping-cart me-1"></i>Cart
+                                    {% if session.get('cart') %}
+                                        <span class="badge bg-danger ms-1">{{ session['cart'] | length }}</span>
+                                    {% endif %}
+                                </a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle fw-medium" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="fas fa-user me-1"></i>{{ current_user.name if current_user.is_authenticated else 'Account' }}
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0" aria-labelledby="userDropdown">
+                                    {% if current_user.is_authenticated %}
+                                        <li><a class="dropdown-item py-2" href="{{ url_for('profile') }}"><i class="fas fa-user-circle me-2"></i>Profile</a></li>
+                                        <li><a class="dropdown-item py-2" href="{{ url_for('dashboard') }}"><i class="fas fa-tachometer-alt me-2"></i>Dashboard</a></li>
+                                        {% if current_user.is_admin() %}
+                                            <li><a class="dropdown-item py-2" href="{{ url_for('admin.dashboard') }}"><i class="fas fa-cog me-2"></i>Admin Panel</a></li>
+                                        {% endif %}
+                                        <li><hr class="dropdown-divider my-1"></li>
+                                        <li><a class="dropdown-item py-2 text-danger" href="{{ url_for('auth.logout') }}"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                                    {% else %}
+                                        <li><a class="dropdown-item py-2" href="{{ url_for('auth.login') }}"><i class="fas fa-sign-in-alt me-2"></i>Login</a></li>
+                                        <li><a class="dropdown-item py-2" href="{{ url_for('auth.register') }}"><i class="fas fa-user-plus me-2"></i>Register</a></li>
+                                    {% endif %}
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+    <main class="container-fluid" style="margin-top: 2px; margin-bottom: 2px;">
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+              {% for m in messages %}
+                <p class="mb-0">{{ m }}</p>
+              {% endfor %}
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+          {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+    {% block footer %}
+    <footer class="footer-navbar-match text-white mt-auto">
+        <div class="container py-3">
+            <div class="row g-4 mb-5">
+                <!-- Brand Section -->
+                <div class="col-lg-4 col-md-6 mb-4 mb-lg-0">
+                    <h4 class="fw-bold mb-3">AgriFarma</h4>
+                    <p class="mb-3 text-white" style="line-height: 1.8;">
+                        Connecting you with skilled professionals in your community. Find, post, and grow your local agricultural services!
+                    </p>
+                    <p class="mb-3 fw-semibold text-white">Skills that serve your community.</p>
+                    <div class="d-flex gap-3 mt-4">
+                        <a href="#" class="text-white" title="Facebook" style="text-decoration: none; font-size: 1.5rem;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-white" title="Twitter" style="text-decoration: none; font-size: 1.5rem;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-white" title="Instagram" style="text-decoration: none; font-size: 1.5rem;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-white" title="YouTube" style="text-decoration: none; font-size: 1.5rem;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div class="col-lg-2 col-md-3 col-sm-6 mb-4 mb-lg-0">
+                    <h6 class="fw-bold mb-3">Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="/" class="text-white text-decoration-none opacity-75 hover-opacity-100" style="transition: opacity 0.3s;">Home</a></li>
+                        <li class="mb-2"><a href="/shop" class="text-white text-decoration-none opacity-75 hover-opacity-100" style="transition: opacity 0.3s;">Browse Products</a></li>
+                        <li class="mb-2"><a href="/forum" class="text-white text-decoration-none opacity-75 hover-opacity-100" style="transition: opacity 0.3s;">Discussion Forum</a></li>
+                        <li class="mb-2"><a href="/about" class="text-white text-decoration-none opacity-75 hover-opacity-100" style="transition: opacity 0.3s;">About</a></li>
+                        <li class="mb-2"><a href="/contact" class="text-white text-decoration-none opacity-75 hover-opacity-100" style="transition: opacity 0.3s;">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Services -->
+                <div class="col-lg-3 col-md-3 col-sm-6 mb-4 mb-lg-0">
+                    <h6 class="fw-bold mb-3">Services</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="/consultancy" class="text-white text-decoration-none opacity-75 hover-opacity-100" style="transition: opacity 0.3s;">Consultancy</a></li>
+                        <li class="mb-2"><a href="/blog" class="text-white text-decoration-none opacity-75 hover-opacity-100" style="transition: opacity 0.3s;">Knowledge Base</a></li>
+                        <li class="mb-2"><a href="/stories" class="text-white text-decoration-none opacity-75 hover-opacity-100" style="transition: opacity 0.3s;">Success Stories</a></li>
+                        <li class="mb-2"><a href="/shop" class="text-white text-decoration-none opacity-75 hover-opacity-100" style="transition: opacity 0.3s;">Marketplace</a></li>
+                        <li class="mb-2"><span class="text-white opacity-50">And More...</span></li>
+                    </ul>
+                </div>
+                
+                <!-- Additional Services -->
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <h6 class="fw-bold mb-3">Agricultural Services</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><span class="text-white opacity-75">Crop Consulting</span></li>
+                        <li class="mb-2"><span class="text-white opacity-75">Soil Analysis</span></li>
+                        <li class="mb-2"><span class="text-white opacity-75">Irrigation Solutions</span></li>
+                        <li class="mb-2"><span class="text-white opacity-75">Pest Management</span></li>
+                        <li class="mb-2"><span class="text-white opacity-50">And More...</span></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <hr class="border-white opacity-25 my-4">
+            
+            <!-- Copyright -->
+            <div class="text-center">
+                <p class="mb-0 opacity-75">© 2025 AgriFarma. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    {% endblock %}
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
+
+

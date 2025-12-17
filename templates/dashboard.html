@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - AgriFarma{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-5">
+        <div class="col-12">
+            <h1 class="fw-bold text-primary mb-3">
+                <i class="bi bi-speedometer2 me-2"></i>My Dashboard
+            </h1>
+            <p class="text-muted lead">Welcome back, {{ current_user.name }}! Here's your overview.</p>
+        </div>
+    </div>
+    
+    <div class="row g-4 mb-5">
+        <div class="col-md-6 col-lg-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body text-center p-4">
+                    <div class="service-icon mb-3">
+                        <i class="bi bi-person-check"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2">Profile</h5>
+                    <p class="text-muted small mb-3">Manage your profile information and settings</p>
+                    <a href="{{ url_for('profile') }}" class="btn btn-outline-primary w-100">View Profile</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 col-lg-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body text-center p-4">
+                    <div class="service-icon mb-3">
+                        <i class="bi bi-chat-dots"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2">My Discussions</h5>
+                    <p class="text-muted small mb-3">View and manage your forum posts</p>
+                    <a href="{{ url_for('forum.forum_list') }}" class="btn btn-outline-primary w-100">View Forum</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 col-lg-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body text-center p-4">
+                    <div class="service-icon mb-3">
+                        <i class="bi bi-cart"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2">My Products</h5>
+                    <p class="text-muted small mb-3">Manage your marketplace items</p>
+                    <a href="{{ url_for('ecommerce.product_list') }}" class="btn btn-outline-primary w-100">View Shop</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 col-lg-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body text-center p-4">
+                    <div class="service-icon mb-3">
+                        <i class="bi bi-book"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2">My Posts</h5>
+                    <p class="text-muted small mb-3">View and edit your blog posts</p>
+                    <a href="{{ url_for('blog.blog_list') }}" class="btn btn-outline-primary w-100">View Blog</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="bi bi-lightning-charge me-2"></i>Quick Actions
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a href="{{ url_for('forum.create_thread') }}" class="btn btn-outline-primary">
+                            <i class="bi bi-plus-circle me-2"></i>Start New Discussion
+                        </a>
+                        <a href="{{ url_for('blog.create_blog') }}" class="btn btn-outline-primary">
+                            <i class="bi bi-pencil-square me-2"></i>Write Article
+                        </a>
+                        <a href="{{ url_for('ecommerce.create') }}" class="btn btn-outline-primary">
+                            <i class="bi bi-plus-circle me-2"></i>Add Product
+                        </a>
+                        {% if current_user.role != 'consultant' %}
+                        <a href="{{ url_for('consultant.apply') }}" class="btn btn-outline-primary">
+                            <i class="bi bi-briefcase me-2"></i>Become a Consultant
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="bi bi-clock-history me-2"></i>Recent Activity
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted mb-0">Your recent activity will appear here.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

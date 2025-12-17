@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+{% block title %}Marketplace - AgriFarma{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2 mb-4">
+    <h2 class="mb-0">Agricultural Marketplace</h2>
+    <a href="{{ url_for('ecommerce.create') }}" class="btn btn-success">List Product</a>
+  </div>
+
+  <!-- Search and Filter -->
+  <form class="card border-0 shadow-sm rounded-4 mb-4" method="get" action="{{ url_for('ecommerce.product_list') }}">
+    <div class="card-body">
+      <div class="row g-2 align-items-center">
+        <div class="col-md-6">
+          <input type="text" name="q" value="{{ q or '' }}" class="form-control" placeholder="Search products...">
+        </div>
+        <div class="col-md-4">
+          <select name="category" class="form-select">
+            <option value="">All Categories</option>
+            <option value="Vegetables" {{ 'selected' if category == 'Vegetables' else '' }}>Vegetables</option>
+            <option value="Fruits" {{ 'selected' if category == 'Fruits' else '' }}>Fruits</option>
+            <option value="Grains" {{ 'selected' if category == 'Grains' else '' }}>Grains</option>
+            <option value="Dairy" {{ 'selected' if category == 'Dairy' else '' }}>Dairy</option>
+            <option value="Poultry" {{ 'selected' if category == 'Poultry' else '' }}>Poultry</option>
+            <option value="Animal Feed" {{ 'selected' if category == 'Animal Feed' else '' }}>Animal Feed</option>
+          </select>
+        </div>
+        <div class="col-md-2 d-grid">
+          <button class="btn btn-outline-secondary">Search</button>
+        </div>
+      </div>
+    </div>
+  </form>
+
+  <!-- Products Grid -->
+  {% if products %}
+  <div class="row g-4">
+    {% for product in products %}
+    <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+      <div class="card h-100 border-0 shadow-sm rounded-4">
+        {% if product.get_images() %}
+        <div class="card-img-container">
+          <img src="{{ product.get_images()[0]|product_image }}" class="card-img-top" alt="{{ product.title }}" style="height: 200px; object-fit: cover;" onerror="this.src='{{ url_for('static', filename='images/marketplace/placeholder.jpg') }}'">
+        </div>
+        {% else %}
+        <div class="card-img-container">
+          <img src="{{ url_for('static', filename='images/marketplace/placeholder.jpg') }}" class="card-img-top" alt="{{ product.title }}" style="height: 200px; object-fit: cover;">
+        </div>
+        {% endif %}
+        <div class="card-body d-flex flex-column">
+          <h6 class="card-title">{{ product.title }}</h6>
+          <p class="card-text text-muted small text-truncate">{{ product.description }}</p>
+          <div class="mt-auto">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="h5 text-success mb-0">${{ "%.2f"|format(product.price) }}</span>
+              <small class="text-muted">{{ product.quantity }} available</small>
+            </div>
+            <div class="d-flex gap-2">
+              {% if product.id %}
+              <a href="{{ url_for('ecommerce.product_detail', product_id=product.id) }}" class="btn btn-outline-primary btn-sm flex-fill">View</a>
+              <form method="post" action="{{ url_for('add_to_cart', product_id=product.id) }}" class="d-inline">
+                <button type="submit" class="btn btn-success btn-sm">Add to Cart</button>
+              </form>
+              {% else %}
+              <button class="btn btn-outline-primary btn-sm flex-fill" disabled>View</button>
+              <button class="btn btn-success btn-sm" disabled>Add to Cart</button>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- Pagination -->
+  {% if pagination %}
+  <nav aria-label="Product pagination" class="mt-4">
+    <ul class="pagination justify-content-center">
+      {% if pagination.has_prev %}
+      <li class="page-item">
+        <a class="page-link" href="{{ url_for('ecommerce.product_list', page=pagination.prev_num, q=q, category=category) }}">Previous</a>
+      </li>
+      {% else %}
+      <li class="page-item disabled">
+        <span class="page-link">Previous</span>
+      </li>
+      {% endif %}
+
+      {% for page_num in pagination.iter_pages() %}
+      {% if page_num %}
+      <li class="page-item {{ 'active' if page_num == pagination.page else '' }}">
+        <a class="page-link" href="{{ url_for('ecommerce.product_list', page=page_num, q=q, category=category) }}">{{ page_num }}</a>
+      </li>
+      {% else %}
+      <li class="page-item disabled">
+        <span class="page-link">...</span>
+      </li>
+      {% endif %}
+      {% endfor %}
+
+      {% if pagination.has_next %}
+      <li class="page-item">
+        <a class="page-link" href="{{ url_for('ecommerce.product_list', page=pagination.next_num, q=q, category=category) }}">Next</a>
+      </li>
+      {% else %}
+      <li class="page-item disabled">
+        <span class="page-link">Next</span>
+      </li>
+      {% endif %}
+    </ul>
+  </nav>
+  {% endif %}
+
+  {% else %}
+  <div class="card border-0 shadow-sm rounded-4">
+    <div class="card-body text-center text-muted">
+      <h5>No products found</h5>
+      <p>Be the first to list agricultural products!</p>
+      <a href="{{ url_for('ecommerce.create') }}" class="btn btn-success">List First Product</a>
+    </div>
+  </div>
+  {% endif %}
+</div>
+
+<style>
+.card-img-container {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.375rem 0.375rem 0 0;
+}
+
+.card-img-top {
+  transition: transform 0.3s ease;
+}
+
+.card:hover .card-img-top {
+  transform: scale(1.05);
+}
+</style>
+{% endblock %}

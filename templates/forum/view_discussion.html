@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}{{ thread.title }}{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="card border-0 shadow-sm rounded-4 mb-3">
+        <div class="card-body">
+          <h3 class="fw-bold mb-2">{{ thread.title }}</h3>
+          <div class="text-muted small mb-3">in {{ thread.category.name if thread.category else 'Uncategorized' }} • {{ thread.created_at.strftime('%b %d, %Y') }}</div>
+          <p class="mb-0">{{ thread.body }}</p>
+        </div>
+      </div>
+
+      <div class="card border-0 shadow-sm rounded-4 mb-3">
+        <div class="card-header bg-white border-0">Comments ({{ thread.replies|length }})</div>
+        <div class="list-group list-group-flush">
+          {% for r in thread.replies %}
+          <div class="list-group-item">
+            <div class="d-flex justify-content-between">
+              <div>{{ r.body }}</div>
+              <div class="text-muted small">{{ r.created_at.strftime('%b %d, %Y %I:%M %p') }}</div>
+            </div>
+          </div>
+          {% else %}
+          <div class="list-group-item text-muted">No comments yet.</div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-header bg-white border-0">Add a Comment</div>
+        <div class="card-body">
+          <form method="post" action="{{ url_for('forum.add_comment', id=thread.id) }}">
+            <div class="mb-2">
+              <label class="form-label" for="message">Message</label>
+              <textarea id="message" name="message" rows="5" class="form-control" placeholder="Write your comment here..." required></textarea>
+            </div>
+            <button class="btn btn-success">Post Comment</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-header bg-white border-0">Latest Posts</div>
+        <div class="list-group list-group-flush">
+          {% for lt in latest %}
+          <a class="list-group-item list-group-item-action" href="{{ url_for('forum.view_discussion', id=lt.id) }}">{{ lt.title }}</a>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+
+
+
+
+
+
+

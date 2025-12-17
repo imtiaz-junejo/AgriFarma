@@ -1,0 +1,101 @@
+<!-- Courses Section -->
+<section class="courses-section py-5 bg-light-custom">
+    <div class="container">
+        <!-- Section Header -->
+        <div class="text-center mb-5">
+            <h2 class="fw-bold text-primary mb-3" style="font-size: 2rem;">Educational Courses</h2>
+            <p class="text-muted lead" style="font-size: 1.125rem; max-width: 700px; margin: 0 auto;">
+                Enhance your farming skills with our comprehensive courses
+            </p>
+        </div>
+        
+        <!-- Courses Grid -->
+        <div class="row g-4">
+            <!-- Course 1 -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card border-0 shadow-sm h-100 course-card">
+                    <img src="https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=600&h=400&fit=crop" 
+                         alt="Sustainable Agriculture" 
+                         class="card-img-top"
+                         style="height: 180px; object-fit: cover;"
+                         onerror="this.src='https://via.placeholder.com/600x400/EFE3C2/123524?text=Sustainable+Agriculture'">
+                    <div class="card-body p-4">
+                        <span class="badge bg-primary mb-2">Beginner</span>
+                        <h5 class="fw-bold text-primary mb-3" style="font-size: 1.125rem;">Sustainable Agriculture Basics</h5>
+                        <p class="text-muted small mb-3" style="line-height: 1.6;">
+                            Learn the fundamentals of sustainable farming practices and eco-friendly techniques.
+                        </p>
+                        <a href="{{ url_for('blog.blog_list') }}" class="btn btn-outline-primary btn-sm w-100">
+                            Enroll Now <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Course 2 -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card border-0 shadow-sm h-100 course-card">
+                    <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=600&h=400&fit=crop" 
+                         alt="Advanced Crop Management" 
+                         class="card-img-top"
+                         style="height: 180px; object-fit: cover;"
+                         onerror="this.src='https://via.placeholder.com/600x400/EFE3C2/123524?text=Advanced+Crop+Management'">
+                    <div class="card-body p-4">
+                        <span class="badge bg-secondary mb-2">Advanced</span>
+                        <h5 class="fw-bold text-primary mb-3" style="font-size: 1.125rem;">Advanced Crop Management</h5>
+                        <p class="text-muted small mb-3" style="line-height: 1.6;">
+                            Master advanced techniques for maximizing crop yields and quality.
+                        </p>
+                        <a href="{{ url_for('blog.blog_list') }}" class="btn btn-outline-primary btn-sm w-100">
+                            Enroll Now <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Course 3 -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card border-0 shadow-sm h-100 course-card">
+                    <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=600&h=400&fit=crop" 
+                         alt="Organic Farming" 
+                         class="card-img-top"
+                         style="height: 180px; object-fit: cover;"
+                         onerror="this.src='https://via.placeholder.com/600x400/EFE3C2/123524?text=Organic+Farming'">
+                    <div class="card-body p-4">
+                        <span class="badge bg-primary mb-2">Intermediate</span>
+                        <h5 class="fw-bold text-primary mb-3" style="font-size: 1.125rem;">Organic Farming Methods</h5>
+                        <p class="text-muted small mb-3" style="line-height: 1.6;">
+                            Explore organic farming techniques and certification processes.
+                        </p>
+                        <a href="{{ url_for('blog.blog_list') }}" class="btn btn-outline-primary btn-sm w-100">
+                            Enroll Now <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Course 4 -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card border-0 shadow-sm h-100 course-card">
+                    <img src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=600&h=400&fit=crop" 
+                         alt="Market Strategies" 
+                         class="card-img-top"
+                         style="height: 180px; object-fit: cover;"
+                         onerror="this.src='https://via.placeholder.com/600x400/EFE3C2/123524?text=Market+Strategies'">
+                    <div class="card-body p-4">
+                        <span class="badge bg-secondary mb-2">Advanced</span>
+                        <h5 class="fw-bold text-primary mb-3" style="font-size: 1.125rem;">Farm Business & Marketing</h5>
+                        <p class="text-muted small mb-3" style="line-height: 1.6;">
+                            Learn how to build a successful farming business and market your products effectively.
+                        </p>
+                        <a href="{{ url_for('blog.blog_list') }}" class="btn btn-outline-primary btn-sm w-100">
+                            Enroll Now <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+

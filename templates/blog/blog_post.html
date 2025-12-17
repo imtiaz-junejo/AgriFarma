@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+
+{% block title %}{{ blog.title }} - AgriFarma{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <!-- Back Button -->
+            <div class="mb-4">
+                <a href="{{ url_for('blog.blog_list') }}" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left me-2"></i>Back to Blog
+                </a>
+            </div>
+
+            <!-- Blog Post -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4 p-md-5">
+                    <!-- Header -->
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <span class="badge bg-primary">{{ blog.category or 'General' }}</span>
+                            <small class="text-muted">
+                                <i class="bi bi-calendar me-1"></i>{{ blog.created_at.strftime('%B %d, %Y') }}
+                            </small>
+                        </div>
+                        <h1 class="fw-bold text-primary mb-3">{{ blog.title }}</h1>
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="d-flex align-items-center gap-2">
+                                <i class="bi bi-person-circle fs-5 text-primary"></i>
+                                <strong>{{ blog.author.name if blog.author else 'Unknown' }}</strong>
+                            </div>
+                            {% if blog.is_published is defined and not blog.is_published %}
+                            <span class="badge bg-warning">Pending Approval</span>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Content -->
+                    <div class="blog-content mb-4" style="line-height: 1.8; font-size: 1.1rem;">
+                        {{ blog.content | safe }}
+                    </div>
+
+                    <!-- Attachments -->
+                    {% if blog.get_attachments is defined and blog.get_attachments() %}
+                    <div class="mb-4">
+                        <h5 class="fw-bold mb-3">
+                            <i class="bi bi-paperclip me-2"></i>Attachments
+                        </h5>
+                        <div class="row g-3">
+                            {% for attachment in blog.get_attachments() %}
+                            <div class="col-md-4 col-sm-6">
+                                <div class="card border">
+                                    <div class="card-body text-center">
+                                        <i class="bi bi-file-earmark fs-1 text-primary mb-2"></i>
+                                        <p class="mb-2 small text-truncate">{{ attachment.split('/')[-1] }}</p>
+                                        <a href="{{ url_for('static', filename=attachment) }}" 
+                                           target="_blank" 
+                                           class="btn btn-outline-primary btn-sm">
+                                            <i class="bi bi-download me-1"></i>Download
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Comments Section -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="bi bi-chat-dots me-2"></i>Comments ({{ comments|length }})
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% if comments %}
+                    <div class="list-group list-group-flush">
+                        {% for comment in comments %}
+                        <div class="list-group-item px-0 border-bottom">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div class="flex-grow-1">
+                                    <div class="d-flex align-items-center gap-2 mb-2">
+                                        <strong>{{ comment.author.name if comment.author else comment.author_name or 'Anonymous' }}</strong>
+                                        <small class="text-muted">
+                                            <i class="bi bi-calendar me-1"></i>{{ comment.created_at.strftime('%B %d, %Y at %I:%M %p') }}
+                                        </small>
+                                    </div>
+                                    <p class="mb-0">{{ comment.content }}</p>
+                                </div>
+                                {% if current_user.is_authenticated and current_user.role == 'admin' %}
+                                <form method="post" 
+                                      action="{{ url_for('blog.admin_delete_comment', comment_id=comment.id) }}" 
+                                      onsubmit="return confirm('Delete this comment?')" 
+                                      class="ms-2">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </form>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <div class="text-center text-muted py-4">
+                        <i class="bi bi-chat-dots fs-1 d-block mb-2"></i>
+                        <p class="mb-0">No comments yet. Be the first to share your thoughts!</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Add Comment Form -->
+            {% if blog.is_published %}
+            {% if current_user.is_authenticated %}
+            <div class="card border-0 shadow-sm mb-5">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="bi bi-pencil-square me-2"></i>Leave a Comment
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <form method="post" action="{{ url_for('blog.add_comment', blog_id=blog.id) }}">
+                        <div class="mb-3">
+                            <textarea name="content" 
+                                      class="form-control" 
+                                      rows="4" 
+                                      placeholder="Write your comment..." 
+                                      required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-send me-2"></i>Post Comment
+                        </button>
+                    </form>
+                </div>
+            </div>
+            {% else %}
+            <div class="card border-0 shadow-sm mb-5">
+                <div class="card-body text-center py-4">
+                    <p class="mb-3">Please <a href="{{ url_for('auth.login') }}">login</a> to leave a comment.</p>
+                    <a href="{{ url_for('auth.login') }}" class="btn btn-primary">Login</a>
+                </div>
+            </div>
+            {% endif %}
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
